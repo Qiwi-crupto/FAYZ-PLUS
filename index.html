@@ -1,0 +1,197 @@
+ <!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>🏥 Умуртқа поғонаси эндоскопик нейрожаррохлиги клиникаси — Қабулга ёзиш</title>
+<style>
+  body{font-family:"Segoe UI",Arial,sans-serif;background:#f6f7f9;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0;padding:20px}
+  .form-container{width:460px;background:#fff;padding:26px;border-radius:14px;box-shadow:0 8px 24px rgba(12,20,32,0.08)}
+  h2{text-align:center;margin:0 0 16px;color:#12423f}
+  h3{text-align:center;margin:4px 0 10px;font-size:15px;color:#24655e}
+  label{display:block;font-weight:600;margin-top:10px}
+  .row{display:flex;gap:10px}
+  input[type="text"],input[type="tel"],input[type="number"],input[type="date"],input[type="time"],select,textarea{
+    width:100%;padding:9px;border:1px solid #d6d9de;border-radius:8px;font-size:14px;box-sizing:border-box
+  }
+  textarea{min-height:70px;resize:vertical}
+  .radio-group{display:flex;gap:12px;margin-top:6px;flex-wrap:wrap}
+  .radio-group label{font-weight:500}
+  .buttons{display:flex;gap:10px;margin-top:14px}
+  button{flex:1;background:#0f5a54;color:#fff;border:none;padding:11px;border-radius:8px;font-weight:700;cursor:pointer}
+  button[disabled]{opacity:.6;cursor:default}
+  .status{margin-top:10px;font-size:14px}
+  .preview{margin-top:8px;max-height:120px;object-fit:cover;border-radius:8px;border:1px solid #e1e3e6}
+  .note{font-size:13px;color:#666;margin-top:8px}
+  .contacts{margin-top:20px;padding-top:12px;border-top:1px solid #e2e4e6;font-size:14px;color:#12423f;line-height:1.6}
+  .contacts a{color:#0f5a54;font-weight:700;text-decoration:none}
+</style>
+</head>
+<body>
+  <div class="form-container">
+    <h2>🏥 Умуртқа поғонаси эндоскопик нейрожаррохлиги клиникаси</h2>
+    <h3>Қабулга ёзиш формаси</h3>
+
+    <label for="fullname">Исм ва фамилия *</label>
+    <input id="fullname" type="text" placeholder="Шохрух Абдуллаев" />
+
+    <label for="birthdate">Туғилган сана *</label>
+    <input id="birthdate" type="date" />
+
+    <label for="age">Ёш *</label>
+    <input id="age" type="number" min="0" placeholder="Ёшингизни киритинг" />
+
+    <label>Жинс *</label>
+    <div class="radio-group">
+      <label><input type="radio" name="gender" value="Эркак" checked /> Эркак</label>
+      <label><input type="radio" name="gender" value="Аёл" /> Аёл</label>
+    </div>
+
+    <label>Қабул тури *</label>
+    <div class="radio-group">
+      <label><input type="radio" name="visitType" value="Офлайн" checked /> 🏥 Офлайн</label>
+      <label><input type="radio" name="visitType" value="Онлайн" /> 💻 Онлайн</label>
+    </div>
+
+    <label for="phone">Телефон рақам *</label>
+    <input id="phone" type="tel" placeholder="+998 ..." />
+
+    <label for="phone2">Қўшимча телефон рақам</label>
+    <input id="phone2" type="tel" placeholder="+998 ..." />
+
+    <label for="city">Яшаш шаҳри *</label>
+    <select id="city">
+      <option value="">Шаҳарни танланг...</option>
+      <option>Тошкент</option><option>Самарқанд</option><option>Бухоро</option>
+      <option>Наманган</option><option>Фарғона</option><option>Андижон</option>
+      <option>Қарши</option><option>Навоий</option><option>Урганч</option>
+      <option>Термиз</option><option>Бошқа</option>
+    </select>
+
+    <label>Шифокор кўригига қачон келиш қулай?</label>
+    <div class="row">
+      <input id="visitDate" type="date" />
+      <input id="visitTime" type="time" />
+    </div>
+
+    <label for="symptoms">Белгилар / шикоят *</label>
+    <textarea id="symptoms" placeholder="Белгиларингизни ёзинг... (оғриқ, караш, ҳаракат чекланиши ва ҳ.к.)"></textarea>
+
+    <label for="history">Олдинги касалликлар ёки операциялар</label>
+    <textarea id="history" placeholder="Қисқача ёзинг..."></textarea>
+
+    <label for="meds">Ҳозирда қабул қилаётган дорилар</label>
+    <textarea id="meds" placeholder="Масалан: ибупрофен, дексаметазон..."></textarea>
+
+    <label for="allergy">Аллергиялар</label>
+    <textarea id="allergy" placeholder="Масалан: антибиотикларга аллергия бор..."></textarea>
+
+    <label for="question">Шифокорга савол *</label>
+    <textarea id="question" placeholder="Сизнинг саволингиз ёки шикоятингиз..."></textarea>
+
+    <label for="photo">Файллар (рентген, анализ, МРТ ва ҳ.к.)</label>
+    <input id="photo" type="file" accept="image/*,application/pdf" multiple />
+    <img id="preview" class="preview" style="display:none" alt="Превью фото" />
+
+    <div class="note">* Белгиланган майдонлар мажбурий ҳисобланади.</div>
+
+    <div class="buttons">
+      <button id="sendBtn" onclick="sendRequest()">📨 Юбориш</button>
+    </div>
+
+    <div id="status" class="status"></div>
+
+    <div class="contacts">
+      <strong>📞 Мурожаaт учун телефонлар:</strong><br>
+      <a href="tel:+998995170083">+998 99 517 00 83</a><br>
+      <a href="tel:+998905730083">+998 90 573 00 83</a><br><br>
+      👨‍💼 Администратор: <a href="https://t.me/ChinobodFayzPlyus" target="_blank">@fayz1718</a>
+    </div>
+  </div>
+
+<script>
+/* === Telegram бот созламалари === */
+const botToken = "8297707471:AAGj25WnXzpck1ITtJ4Opf4qxQd_Hl1cbuU";
+const chatId = "-1003003766257"; // ҳақиқий chat_id шу ерга
+
+function escapeHtml(str){return str?str.replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;"):"";}
+function getValue(id){return document.getElementById(id).value.trim();}
+function getRadio(name){const g=document.querySelector(`input[name="${name}"]:checked`);return g?g.value:"";}
+function setStatus(t,e=false){const s=document.getElementById("status");s.textContent=t;s.style.color=e?"#b02a37":"#1b7a2f";}
+
+async function sendRequest(){
+  const btn=document.getElementById("sendBtn");btn.disabled=true;setStatus("Юборилмоқда...");
+
+  try{
+    const fullname=getValue("fullname");
+    const birthdate=getValue("birthdate");
+    const age=getValue("age");
+    const gender=getRadio("gender");
+    const visitType=getRadio("visitType");
+    const phone=getValue("phone");
+    const phone2=getValue("phone2");
+    const city=getValue("city");
+    const visitDate=getValue("visitDate");
+    const visitTime=getValue("visitTime");
+    const symptoms=getValue("symptoms");
+    const history=getValue("history");
+    const meds=getValue("meds");
+    const allergy=getValue("allergy");
+    const question=getValue("question");
+    const photoFiles=document.getElementById("photo").files;
+
+    if(!fullname||!birthdate||!age||!phone||!city||!symptoms||!question){
+      setStatus("Илтимос, мажбурий майдонларни тўлдиринг.",true);
+      btn.disabled=false;
+      return;
+    }
+
+    const msg=[
+      "<b>🏥 Янги мурожаат — Умуртқа поғонаси клиникаси</b>",
+      `<b>👤 Исм-фамилия:</b> ${escapeHtml(fullname)}`,
+      `<b>📅 Туғилган сана:</b> ${escapeHtml(birthdate)}`,
+      `<b>🎂 Ёш:</b> ${escapeHtml(age)}`,
+      `<b>⚧ Жинс:</b> ${escapeHtml(gender)}`,
+      `<b>🏥 Қабул тури:</b> ${escapeHtml(visitType)}`,
+      `<b>📞 Телефон:</b> ${escapeHtml(phone)}`,
+      `<b>☎️ Қўшимча рақам:</b> ${escapeHtml(phone2||"—")}`,
+      `<b>🏙️ Шаҳар:</b> ${escapeHtml(city)}`,
+      `<b>📅 Келиш санаси:</b> ${escapeHtml(visitDate||"—")}`,
+      `<b>⏰ Вақт:</b> ${escapeHtml(visitTime||"—")}`,
+      `<b>🩺 Белгилар / шикоят:</b> ${escapeHtml(symptoms)}`,
+      `<b>🏥 Олдинги касалликлар:</b> ${escapeHtml(history||"—")}`,
+      `<b>💊 Дорилар:</b> ${escapeHtml(meds||"—")}`,
+      `<b>⚠️ Аллергиялар:</b> ${escapeHtml(allergy||"—")}`,
+      `<b>❓ Савол:</b> ${escapeHtml(question)}`
+    ].join("\n");
+
+    // агар файллар бор бўлса — юбориш фото билан
+    if(photoFiles.length>0){
+      for(const file of photoFiles){
+        const fd=new FormData();
+        fd.append("chat_id",chatId);
+        fd.append("photo",file);
+        fd.append("caption",msg);
+        fd.append("parse_mode","HTML");
+        await fetch(`https://api.telegram.org/bot${botToken}/sendPhoto`,{method:"POST",body:fd});
+      }
+      setStatus("✅ Маълумотлар муваффақиятли юборилди (файллар билан).");
+    }else{
+      const res=await fetch(`https://api.telegram.org/bot${botToken}/sendMessage`,{
+        method:"POST",
+        headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({chat_id:chatId,text:msg,parse_mode:"HTML"})
+      });
+      const json=await res.json();
+      if(json.ok) setStatus("✅ Маълумотлар муваффақиятли юборилди.");
+      else setStatus("Хатолик: "+(json.description||"номаълум"),true);
+    }
+  }catch(e){
+    setStatus("Хатолик: "+e.message,true);
+  }finally{
+    btn.disabled=false;
+  }
+}
+</script>
+</body>
+</html>
